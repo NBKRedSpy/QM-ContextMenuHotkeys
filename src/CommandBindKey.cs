@@ -1,8 +1,9 @@
 ﻿using MGSC;
-using Newtonsoft.Json.Converters;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -26,7 +27,7 @@ namespace QM_ContextMenuHotkeys
         /// </summary>
         public string Description { get; set; }
 
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(IgnoreUnknownEnumConverter))]
         public ContextMenuCommand Command  { get; set; }
 
         public CommandBindKey()

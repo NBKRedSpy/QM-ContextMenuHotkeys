@@ -20,8 +20,9 @@ namespace QM_ContextMenuHotkeys
                 new HarmonyMethod(typeof(InputHelperPatches), nameof(GetKeyPrefix))
                 );
 
-            harmony.Patch(AccessTools.Method(typeof(InputHelper), nameof(InputHelper.GetKeyDown), new Type[] {typeof(KeyCode)}),
-                new HarmonyMethod(typeof(InputHelperPatches), nameof(GetKeyPrefix)) 
+            harmony.Patch(AccessTools.Method(typeof(InputHelper), nameof(InputHelper.GetKeyDown), 
+                    new Type[] { typeof(KeyCode) }),
+                new HarmonyMethod(typeof(InputHelperPatches), nameof(GetKeyPrefix))
                 );
 
         }
@@ -30,12 +31,7 @@ namespace QM_ContextMenuHotkeys
         {
             if(keyCode == KeyCode.Menu || keyCode == KeyCode.Escape) return true;
 
-            return !IsContextWindowOpen();
-        }
-
-        public static bool IsContextWindowOpen()
-        {
-            return UI.GetActiveViews().Any(x => x is CommonContextMenu);
+            return UI.IsShowing<CommonContextMenu>() == false;
         }
     }
 }
