@@ -29,10 +29,10 @@ namespace QM_ContextMenuHotkeys
                 return existingValue ?? Activator.CreateInstance(objectType);
             }
 
-            Enum.TryParse(objectType, value, true, out object enumValue);
+            bool parseSuccess = Enum.TryParse(objectType, value, true, out object enumValue);
 
             if (IsNumeric(value) 
-                || (enumValue != null && Enum.IsDefined(objectType, enumValue))
+                || (parseSuccess && Enum.IsDefined(objectType, enumValue))
                 || objectType.IsDefined(typeof(FlagsAttribute), false))
             {
                 return enumValue;
