@@ -94,6 +94,7 @@ namespace QM_ContextMenuHotkeys
                     string jsonText = File.ReadAllText(configPath);
                     config = JsonConvert.DeserializeObject<ModConfig>(jsonText, Plugin.JsonSettings);
                     //Add any commands which may have been added to the enum since the config file was created.
+
                     config.AddMissingCommands();
 
                     //Re-write the config file if it is different than what was loaded from disk.
@@ -110,6 +111,15 @@ namespace QM_ContextMenuHotkeys
 
             config.InitKeyStrings();
             return config;  
+        }
+
+        /// <summary>
+        /// Removes the invalid enums from the JSON parsing.
+        /// This will be from enums that were removed.
+        /// </summary>
+        public void RemoveInvalidEnums()
+        {
+            CommandBinds.RemoveAll(x => x.Command == (ContextMenuCommand)int.MinValue);
         }
 
         /// <summary>
