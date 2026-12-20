@@ -95,6 +95,7 @@ namespace QM_ContextMenuHotkeys
                     config = JsonConvert.DeserializeObject<ModConfig>(jsonText, Plugin.JsonSettings);
                     //Add any commands which may have been added to the enum since the config file was created.
 
+                    config.RemoveInvalidEnums();
                     config.AddMissingCommands();
 
                     //Re-write the config file if it is different than what was loaded from disk.

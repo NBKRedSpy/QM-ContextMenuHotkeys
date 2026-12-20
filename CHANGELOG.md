@@ -1,5 +1,6 @@
 ## 3.5.6
 * Support for 1.1
+* Fix: If the game removed a context command, the config file would not load.
 
 ## 3.5.5
 * Fix: Previous update caused new installs to crash when creating the default config.
